@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.3.0",
         "laravel/ai": "^0.10.3",
+        "laravel/converse": "@dev",
         "laravel/framework": "^13.25",
         "laravel/tinker": "^3.0.2"
     },
@@ -82,5 +83,19 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [{
+        "name": "laravel-ai",
+        "type": "path",
+        "url": "../ai",
+        "options": {
+            "versions": {
+                "laravel/ai": "0.10.3"
+            }
+        }
+    },{
+        "name": "laravel-converse",
+        "type": "path",
+        "url": "../converse"
+    }]
 }
