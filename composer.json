@@ -9,16 +9,16 @@
         "php": "^8.3.0",
         "laravel/ai": "^0.10.3",
         "laravel/converse": "@dev",
-        "laravel/framework": "^13.25",
+        "laravel/framework": "^13.26",
         "laravel/tinker": "^3.0.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24.1",
-        "laravel/boost": "^2.5",
+        "laravel/boost": "^2.5.4",
         "laravel/pail": "^1.2.7",
         "laravel/pao": "^1.1.4",
         "laravel/pint": "^1.30.5",
-        "mockery/mockery": "^1.6.12",
+        "mockery/mockery": "^1.6.13",
         "nunomaduro/collision": "^8.9.5",
         "pestphp/pest": "^5.1.1",
         "pestphp/pest-plugin-evals": "^5.0.1"
@@ -84,20 +84,12 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [{
-        "name": "laravel-ai",
-        "type": "path",
-        "url": "../ai",
-        "options": {
-            "versions": {
-                "laravel/ai": "0.10.3"
-            }
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/laravel/converse.git"
         }
-    },{
-        "name": "laravel-converse",
-        "type": "path",
-        "url": "../converse"
-    }]
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
