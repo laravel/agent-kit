@@ -14,6 +14,7 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.24.1",
+        "laravel/boost": "^2.5",
         "laravel/pail": "^1.2.7",
         "laravel/pao": "^1.1.4",
         "laravel/pint": "^1.30.5",
@@ -62,7 +63,8 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php artisan migrate --graceful --ansi"
+            "@php artisan migrate --graceful --ansi",
+            "@php artisan boost:install --guidelines --no-interaction --ansi"
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
