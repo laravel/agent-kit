@@ -22,18 +22,19 @@ return [
 
         'telegram' => [
             'driver' => 'telegram',
-            'token' => env('TELEGRAM_BOT_TOKEN'),
-            'username' => env('TELEGRAM_BOT_USERNAME'),
-            'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET_TOKEN'),
+            'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+            'bot_username' => env('TELEGRAM_BOT_USERNAME'),
+            'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
             'poll_timeout' => env('TELEGRAM_POLL_TIMEOUT', 30),
         ],
 
-        'discord' => [
-            'driver' => 'discord',
-            'bot_token' => env('DISCORD_BOT_TOKEN'),
-            'public_key' => env('DISCORD_PUBLIC_KEY'),
-            'application_id' => env('DISCORD_APPLICATION_ID'),
-            'intents' => env('DISCORD_INTENTS'),
+        'whatsapp' => [
+            'driver' => 'whatsapp',
+            'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+            'app_secret' => env('WHATSAPP_APP_SECRET'),
+            'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
+            'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+            'api_version' => env('WHATSAPP_API_VERSION', 'v25.0'),
         ],
 
     ],
@@ -43,9 +44,9 @@ return [
     | Cache Store
     |--------------------------------------------------------------------------
     |
-    | Converse keeps all of its own state, including every thread subscription,
-    | locks, and deduplication markers, inside of your own cache store. When
-    | null, your application's own default cache store will end up in use.
+    | Converse stores ephemeral coordination, including locks and deduplication
+    | markers and per-thread scheduling flags, in the configured cache store.
+    | When null, the default application cache store will be used instead.
     |
     */
 
@@ -66,7 +67,40 @@ return [
 
     'queue' => [
         'connection' => env('CONVERSE_QUEUE_CONNECTION'),
-        'queue' => env('CONVERSE_QUEUE'),
+        'name' => env('CONVERSE_QUEUE_NAME'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Thread Processing
+    |--------------------------------------------------------------------------
+    |
+    | Incoming messages are grouped into debounced turns, in milliseconds, and
+    | each thread's work is then serialized using a cache lock. The values
+    | below are seconds, including how long approvals await an answer.
+    |
+    */
+
+    'processing' => [
+        'debounce' => env('CONVERSE_PROCESSING_DEBOUNCE', 1500),
+        'lock_ttl' => env('CONVERSE_PROCESSING_LOCK_TTL', 90),
+        'lock_wait' => env('CONVERSE_PROCESSING_LOCK_WAIT', 60),
+        'approval_ttl' => env('CONVERSE_PROCESSING_APPROVAL_TTL', 3600),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Agent Context
+    |--------------------------------------------------------------------------
+    |
+    | Remembering agents receive recent thread history when a conversation is
+    | started, and Laravel AI memory carries every later turn. The value
+    | below is how many of the newest messages that history may hold.
+    |
+    */
+
+    'agent' => [
+        'history_limit' => env('CONVERSE_AGENT_HISTORY_LIMIT', 100),
     ],
 
     /*
@@ -81,43 +115,32 @@ return [
     */
 
     'streaming' => [
-        'interval' => (int) env('CONVERSE_STREAM_INTERVAL', 1000),
+        'interval' => env('CONVERSE_STREAMING_INTERVAL', 1000),
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | Attachments
+    | Action Callback Webhooks
     |--------------------------------------------------------------------------
     |
-    | Incoming attachments are downloaded lazily, the first time your bot reads
-    | their contents or forwards them to an agent. These values bound every
-    | one of those downloads regardless of the size the platform claims.
+    | Button callbacks are signed and delivered asynchronously using stable IDs.
+    | Local environments may call private HTTP services, while production only
+    | permits secure HTTPS destinations that are publicly available online.
     |
     */
 
-    'attachments' => [
-        'max_size' => (int) env('CONVERSE_ATTACHMENT_MAX_SIZE', 20 * 1024 * 1024),
-        'timeout' => (int) env('CONVERSE_ATTACHMENT_TIMEOUT', 30),
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Thread Processing
-    |--------------------------------------------------------------------------
-    |
-    | Incoming messages are grouped into one debounced turn per thread while the
-    | thread work is serialized with a cache lock. Approval requests expire
-    | automatically when nobody ever responds to any of their action cards.
-    |
-    */
-
-    'processing' => [
-        'concurrency' => [
-            'debounce' => (int) env('CONVERSE_DEBOUNCE', 1500),
-            'lock_seconds' => (int) env('CONVERSE_LOCK_SECONDS', 90),
-            'wait_seconds' => (int) env('CONVERSE_LOCK_WAIT_SECONDS', 60),
+    'callbacks' => [
+        'signing_secret' => env('CONVERSE_CALLBACKS_SIGNING_SECRET', env('APP_KEY')),
+        'ttl' => env('CONVERSE_CALLBACKS_TTL', 60 * 60 * 24 * 30),
+        'timeout' => env('CONVERSE_CALLBACKS_TIMEOUT', 10),
+        'tries' => env('CONVERSE_CALLBACKS_TRIES', 3),
+        'backoff' => [10, 60, 300],
+        'allow_http' => env('CONVERSE_CALLBACKS_ALLOW_HTTP', in_array(env('APP_ENV', 'production'), ['local', 'testing'], true)),
+        'allow_private_networks' => env('CONVERSE_CALLBACKS_ALLOW_PRIVATE_NETWORKS', in_array(env('APP_ENV', 'production'), ['local', 'testing'], true)),
+        'queue' => [
+            'connection' => env('CONVERSE_CALLBACKS_QUEUE_CONNECTION', env('CONVERSE_QUEUE_CONNECTION')),
+            'name' => env('CONVERSE_CALLBACKS_QUEUE_NAME', env('CONVERSE_QUEUE_NAME')),
         ],
-        'approval_ttl' => (int) env('CONVERSE_APPROVAL_TTL', 3600),
     ],
 
 ];
