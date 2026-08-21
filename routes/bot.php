@@ -1,11 +1,7 @@
 <?php
 
-// use App\Ai\Agents\SupportAgent;
-// use App\Bots\SupportBot;
+// use App\Ai\Agents\MyAgent;
 // use Laravel\Converse\Facades\Converse;
 
-// Converse::bot('support-bot', SupportBot::class)
-//     ->connection('slack', 'telegram');
-
-// Converse::agent('support-agent', SupportAgent::class)
+// Converse::agent('my-agent', MyAgent::class)
 //     ->connection('slack', 'telegram');
