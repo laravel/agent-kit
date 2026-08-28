@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/ami",
+    "name": "laravel/agent-kit",
     "type": "project",
     "description": "A PHP Framework For Building Agents.",
     "keywords": ["laravel", "framework"],
