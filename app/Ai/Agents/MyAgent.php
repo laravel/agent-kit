@@ -2,40 +2,22 @@
 
 namespace App\Ai\Agents;
 
+use Laravel\Ai\Concerns\RemembersConversations;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Contracts\Tool;
-use Laravel\Ai\Messages\Message;
 use Laravel\Ai\Promptable;
-use Stringable;
+use Laravel\Ai\Providers\Tools\ProviderTool;
 
 class MyAgent implements Agent, Conversational, HasTools
 {
-    use Promptable;
-
-    /**
-     * Get the instructions that the agent should follow.
-     */
-    public function instructions(): Stringable|string
-    {
-        return view('instructions');
-    }
-
-    /**
-     * Get the list of messages comprising the conversation so far.
-     *
-     * @return Message[]
-     */
-    public function messages(): iterable
-    {
-        return [];
-    }
+    use Promptable, RemembersConversations;
 
     /**
      * Get the tools available to the agent.
      *
-     * @return Tool[]
+     * @return list<Tool|ProviderTool|Agent>
      */
     public function tools(): iterable
     {

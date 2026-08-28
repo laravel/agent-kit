@@ -54,4 +54,3 @@ return new class extends AiMigration
         Schema::dropIfExists(config('ai.conversations.tables.conversations', 'agent_conversations'));
     }
 };
-
