@@ -20,7 +20,7 @@ class MyAgent implements Agent, Conversational, HasTools, RemembersConversations
      */
     public function instructions(): Stringable|string
     {
-        return view('instructions.agent');
+        return view('instructions.my-agent');
     }
 
     /**
