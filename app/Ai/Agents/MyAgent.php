@@ -2,16 +2,16 @@
 
 namespace App\Ai\Agents;
 
-use Laravel\Ai\Concerns\RemembersConversations;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
-use Laravel\Ai\Contracts\RemembersConversations as RemembersConversationsContract;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
 use Laravel\Converse\Facades\Converse;
+use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
 
-class MyAgent implements Agent, HasTools, RemembersConversationsContract
+class MyAgent implements Agent, Conversational, HasTools, RemembersConversationsContract
 {
     use Promptable, RemembersConversations;
 
@@ -20,13 +20,13 @@ class MyAgent implements Agent, HasTools, RemembersConversationsContract
      */
     public function instructions(): Stringable|string
     {
-        return view('instructions');
+        return view('instructions.agent');
     }
 
     /**
      * Get the tools available to the agent.
      *
-     * @return Tool[]
+     * @return list<Agent|Tool|ProviderTool>
      */
     public function tools(): iterable
     {
