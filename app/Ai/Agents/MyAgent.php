@@ -8,6 +8,7 @@ use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Contracts\RemembersConversations as RemembersConversationsContract;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
+use Laravel\Converse\Facades\Converse;
 use Stringable;
 
 class MyAgent implements Agent, HasTools, RemembersConversationsContract
@@ -29,6 +30,10 @@ class MyAgent implements Agent, HasTools, RemembersConversationsContract
      */
     public function tools(): iterable
     {
-        return [];
+        return [
+            ...Converse::tools(),
+
+            //
+        ]
     }
 }
