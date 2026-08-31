@@ -32,20 +32,20 @@ return new class extends Migration
             $table->foreignId('thread_id')->constrained('converse_threads')->cascadeOnDelete();
             $table->string('role');
             $table->string('status');
-            $table->string('external_message_id')->nullable();
-            $table->json('author')->nullable();
+            $table->string('external_id')->nullable();
+            $table->json('external_user')->nullable();
             $table->text('text');
             $table->string('type');
             $table->json('meta')->nullable();
-            $table->timestamp('external_sent_at');
-            $table->timestamp('external_edited_at')->nullable();
+            $table->json('attachments')->nullable();
+            $table->timestamp('external_sent_at', 6);
+            $table->timestamp('external_edited_at', 6)->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->unique(['thread_id', 'external_message_id']);
-            $table->index(['thread_id', 'status']);
+            $table->unique(['thread_id', 'external_id']);
+            $table->index(['thread_id', 'status', 'external_sent_at']);
         });
-
     }
 
     /**
