@@ -253,13 +253,13 @@ expose share http://localhost:8000 --subdomain=weather-agent
 
 Your token is shown on your Expose dashboard the first time you sign in. Leave the tunnel running alongside `composer dev`.
 
-The `--subdomain` option decides the host your bot answers on. The command above publishes your development server at `https://weather-agent.sharedwithexpose.com`, which makes the webhook URL you are about to hand Slack:
+The `--subdomain` option decides the host your bot answers on. Expose prints the public URL when the tunnel starts, and it includes the region it connected you to — something like `https://weather-agent.eu-1.sharedwithexpose.com`. Always copy the URL Expose prints rather than assuming the host, then append the bot's webhook path:
 
 ```text
-https://weather-agent.sharedwithexpose.com/converse/weather/slack
+https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
 ```
 
-Subdomains are first come, first served across everyone sharing through Expose, so choose something specific to you — if the name is already in use, Expose reports an error and closes the connection. Choosing your own subdomain requires Expose Pro or your own Expose server. Without it, Expose invents a fresh subdomain such as `a1b2c3.sharedwithexpose.com` on every run, which works just as well, but each restart means updating the request URL in your Slack application's settings and letting Slack verify it again.
+Subdomains are first come, first served across everyone sharing through Expose, so choose something specific to you — if the name is already in use, Expose reports an error and closes the connection. Choosing your own subdomain requires Expose Pro or your own Expose server. Without it, Expose invents a fresh subdomain such as `a1b2c3.eu-1.sharedwithexpose.com` on every run, which works just as well, but each restart means updating the request URL in your Slack application's settings and letting Slack verify it again.
 
 [ngrok](https://ngrok.com) does the same job with `ngrok http 8000`, as does any other tunnel you prefer.
 
@@ -290,11 +290,16 @@ oauth_config:
       - users:read
 settings:
   event_subscriptions:
-    request_url: https://weather-agent.sharedwithexpose.com/converse/weather/slack
+    request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
     bot_events:
       - app_mention
       - message.im
+  interactivity:
+    is_enabled: true
+    request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
 ```
+
+Both request URLs are the same: Converse serves events, button clicks, and slash commands from the single `/converse/{bot}/{connection}` route. Interactivity is what carries button clicks back to your agent — without it, the approval cards Converse posts before a sensitive tool runs have buttons that do nothing.
 
 Slack calls that URL as soon as the application is created and refuses to create it if nothing answers, so keep your development server and tunnel running while you work through this section.
 
@@ -309,7 +314,7 @@ Restart `composer dev` so your application picks up the new environment values. 
 
 Now mention the bot in a channel it belongs to. It shows a typing indicator — naming each tool as it runs — and then replies in the thread.
 
-Cards with buttons, slash commands, and emoji reactions need a handful of additional scopes and settings. The [Converse documentation](https://github.com/laravel/converse) covers the full manifest, as well as Telegram, which your agent may also listen on by adding `->connection('slack', 'telegram')` to its registration.
+Slash commands and emoji reactions need a handful of additional scopes and settings on top of the manifest above. The [Converse documentation](https://github.com/laravel/converse) covers the full manifest, as well as Telegram, which your agent may also listen on by adding `->connection('slack', 'telegram')` to its registration.
 
 ### Testing the Agent
 
