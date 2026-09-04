@@ -195,16 +195,6 @@ Today is {{ now()->toFormattedDateString() }}.
 
 You may add a `name` method to a tool to have the model call it something else.
 
-Finally, try the agent before it ever reaches Slack using Tinker:
-
-```bash
-php artisan tinker
-```
-
-```php
-App\Ai\Agents\MyAgent::make()->prompt('Do I need a jacket in Lisbon?')->text;
-```
-
 ### Registering the Bot
 
 An agent becomes a chat bot in your application's `routes/bot.php` file. Give it a name, the agent class, and the connections it listens on:
@@ -218,6 +208,26 @@ Converse::agent('weather', MyAgent::class)
 ```
 
 The bot's name determines its webhook URL, so the bot above receives Slack's events at `/converse/weather/slack`. The agent replies to mentions and direct messages, and automatically follows any thread it is mentioned in, so follow-up messages need no second mention.
+
+### Talking to the Agent
+
+Finally, try the agent before it ever reaches Slack by talking to it in your terminal:
+
+```bash
+php artisan converse:chat weather
+```
+
+Whatever you type reaches the agent as a direct message, and its answer is printed as it arrives, along with the name of each tool it runs along the way:
+
+```text
+ You:
+ > Do I need a jacket in Lisbon?
+
+  weather
+  It is 18°C and clearing in Lisbon, so a light jacket is plenty.
+```
+
+Type `exit` to leave. Nothing needs to be running for this: no queue worker, no tunnel, and no Slack application.
 
 ### Running the Agent
 
