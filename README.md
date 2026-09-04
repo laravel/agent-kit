@@ -267,7 +267,7 @@ Subdomains are first come, first served across everyone sharing through Expose, 
 
 Converse receives Slack events through a Slack application you create in your own workspace. The fastest way to create one is from an application manifest, which fills in every scope and event your agent needs.
 
-Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the manifest below, replacing `weather` with your bot's name and the host with your own tunnel's:
+Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the YAML manifest below, replacing every `weather` with your bot's name and the `request_url` host with your own tunnel's:
 
 ```yaml
 display_information:
