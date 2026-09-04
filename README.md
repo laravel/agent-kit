@@ -276,45 +276,73 @@ features:
   bot_user:
     display_name: weather
     always_online: true
+  slash_commands:
+    - command: /weather
+      url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+      description: Converse feature demos
+      usage_hint: help
+      should_escape: false
 oauth_config:
   scopes:
     bot:
       - app_mentions:read
       - assistant:write
       - channels:history
+      - channels:read
       - chat:write
+      - chat:write.public
+      - commands
+      - files:read
+      - files:write
       - groups:history
+      - groups:read
       - im:history
       - im:read
       - im:write
+      - mpim:history
+      - mpim:read
+      - reactions:read
+      - reactions:write
       - users:read
+  pkce_enabled: false
 settings:
   event_subscriptions:
     request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
     bot_events:
       - app_mention
+      - message.channels
+      - message.groups
       - message.im
+      - message.mpim
+      - reaction_added
+      - reaction_removed
   interactivity:
     is_enabled: true
     request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
+  is_mcp_enabled: false
 ```
 
-Both request URLs are the same: Converse serves events, button clicks, and slash commands from the single `/converse/{bot}/{connection}` route. Interactivity is what carries button clicks back to your agent — without it, the approval cards Converse posts before a sensitive tool runs have buttons that do nothing.
+All three request URLs are the same: Converse serves events, button clicks, and slash commands from the single `/converse/{bot}/{connection}` route. Interactivity is what carries button clicks back to your agent — without it, the approval cards Converse posts before a sensitive tool runs have buttons that do nothing.
 
-Slack calls that URL as soon as the application is created and refuses to create it if nothing answers, so keep your development server and tunnel running while you work through this section.
+Slack creates the application right away, but leaves the request URL unverified and shows a warning above the manifest reading `settings.event_subscriptions.request_url` URL isn't verified. That is expected: Slack signs its verification request, and Converse rejects every unsigned or mismatched request — including that one — until your application knows the signing secret. Leave the warning alone for now and collect the two credentials first.
 
-Next, from your Slack application's **Install App** page, install the application into your workspace and copy the "Bot User OAuth Token" — it begins with `xoxb-` — into the `SLACK_BOT_TOKEN` environment variable. Then, from the **Basic Information** page, copy the "Signing Secret" into the `SLACK_WEBHOOK_SECRET` environment variable. Slack signs every webhook with that secret, and Converse rejects any request that does not match it:
+From your Slack application's **Install App** page, install the application into your workspace and copy the "Bot User OAuth Token" — it begins with `xoxb-` — into the `SLACK_BOT_TOKEN` environment variable. Then, from the **Basic Information** page, copy the "Signing Secret" into the `SLACK_WEBHOOK_SECRET` environment variable:
 
 ```ini
 SLACK_BOT_TOKEN=xoxb-your-bot-token
 SLACK_WEBHOOK_SECRET=your-signing-secret
 ```
 
-Restart `composer dev` so your application picks up the new environment values. Finally, invite the bot to the channels it should listen to by sending `/invite @weather` in each one. The bot receives direct messages without an invitation.
+Restart `composer dev` so your application picks up the new environment values, and make sure your tunnel is still running. Then return to the **App Manifest** page and press **Click here to verify** in that warning. Slack calls your webhook, Converse answers the challenge, and the warning disappears. If it does not, the usual causes are a stale `composer dev` that has not read the new secret, a tunnel that has restarted onto a different subdomain, or a bot name in the URL that does not match the one registered in `routes/bot.php`.
+
+Finally, invite the bot to the channels it should listen to by sending `/invite @weather` in each one. The bot receives direct messages without an invitation.
 
 Now mention the bot in a channel it belongs to. It shows a typing indicator — naming each tool as it runs — and then replies in the thread.
 
-Slash commands and emoji reactions need a handful of additional scopes and settings on top of the manifest above. The [Converse documentation](https://github.com/laravel/converse) covers the full manifest, as well as Telegram, which your agent may also listen on by adding `->connection('slack', 'telegram')` to its registration.
+The manifest above already carries the scopes and events behind every Converse feature — slash commands, emoji reactions, file uploads, and group and multi-person conversations. The [Converse documentation](https://github.com/laravel/converse) covers each of them, as well as Telegram, which your agent may also listen on by adding `->connection('slack', 'telegram')` to its registration.
 
 ### Testing the Agent
 
