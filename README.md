@@ -178,11 +178,19 @@ public function tools(): iterable
 }
 ```
 
-The model calls a tool by its class name, so the agent's instructions may now insist on it:
+The model calls a tool by its class name, so the agent's instructions may now insist on it. In full, `resources/views/instructions/my-agent.blade.php` now reads:
 
 ```blade
+You are a weather assistant for a team spread across many cities.
+
 Call the `GetWeather` tool before answering any question about the weather.
 It is your only source, so never answer from memory.
+
+Answer questions about the weather and nothing else. Keep replies to a
+sentence or two — you are talking in a chat window, not writing a report.
+Always name the city a reading is for.
+
+Today is {{ now()->toFormattedDateString() }}.
 ```
 
 You may add a `name` method to a tool to have the model call it something else.
