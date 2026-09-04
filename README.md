@@ -237,18 +237,27 @@ Slack delivers its events over the public internet and verifies your webhook URL
 
 ```bash
 composer global require exposedev/expose
-expose share http://localhost:8000
+expose token your-expose-token
+expose share http://localhost:8000 --subdomain=weather-agent
 ```
 
-Leave the tunnel running alongside `composer dev`. Expose prints the public URL it created — something like `https://a1b2c3.sharedwithexpose.com` — and that URL is what Slack will talk to. [ngrok](https://ngrok.com) does the same job with `ngrok http 8000`, as does any other tunnel you prefer.
+Your token is shown on your Expose dashboard the first time you sign in. Leave the tunnel running alongside `composer dev`.
 
-Free tunnels hand out a new subdomain each time they start. When yours changes, update the request URL in your Slack application's settings and let Slack verify it again.
+The `--subdomain` option decides the host your bot answers on. The command above publishes your development server at `https://weather-agent.sharedwithexpose.com`, which makes the webhook URL you are about to hand Slack:
+
+```text
+https://weather-agent.sharedwithexpose.com/converse/weather/slack
+```
+
+Subdomains are first come, first served across everyone sharing through Expose, so choose something specific to you — if the name is already in use, Expose reports an error and closes the connection. Choosing your own subdomain requires Expose Pro or your own Expose server. Without it, Expose invents a fresh subdomain such as `a1b2c3.sharedwithexpose.com` on every run, which works just as well, but each restart means updating the request URL in your Slack application's settings and letting Slack verify it again.
+
+[ngrok](https://ngrok.com) does the same job with `ngrok http 8000`, as does any other tunnel you prefer.
 
 ### Connecting to Slack
 
 Converse receives Slack events through a Slack application you create in your own workspace. The fastest way to create one is from an application manifest, which fills in every scope and event your agent needs.
 
-Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the manifest below, replacing `weather` with your bot's name and the host with the one your tunnel printed:
+Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the manifest below, replacing `weather` with your bot's name and the host with your own tunnel's:
 
 ```yaml
 display_information:
@@ -271,7 +280,7 @@ oauth_config:
       - users:read
 settings:
   event_subscriptions:
-    request_url: https://a1b2c3.sharedwithexpose.com/converse/weather/slack
+    request_url: https://weather-agent.sharedwithexpose.com/converse/weather/slack
     bot_events:
       - app_mention
       - message.im
