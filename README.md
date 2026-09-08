@@ -10,7 +10,7 @@
 
 Agent Kit is a slim Laravel application for building AI agents that live where your team already talks. It ships with [Laravel AI](https://github.com/laravel/ai) for the agent itself and [Laravel Converse](https://github.com/laravel/converse) for the chat platforms the agent talks on, so you write the agent and its tools while the kit handles conversation memory, webhooks, and queued work.
 
-There is no frontend, no authentication scaffolding, and no web routes — only the pieces an agent needs. Agents live in `app/Ai/Agents`, their tools in `app/Ai/Tools`, their instructions in `resources/views/instructions`, and the bots that expose them to Slack and Telegram in `routes/bot.php`.
+There is no frontend, no authentication scaffolding, and no web routes — only the pieces an agent needs. Agents live in `app/Ai/Agents`, their tools in `app/Ai/Tools`, and the bots that expose them to Slack and Telegram in `routes/bot.php`.
 
 ## Getting Started
 
@@ -64,7 +64,7 @@ class Assistant implements Agent, Conversational, HasTools
      */
     public function instructions(): Stringable|string
     {
-        return view('instructions.assistant');
+        return 'You are a helpful assistant.';
     }
 
     /**
@@ -83,7 +83,7 @@ class Assistant implements Agent, Conversational, HasTools
 
 The `RemembersConversations` trait, paired with the `Conversational` contract, gives the agent a durable memory. Keep both on any agent that talks in a chat window: without them the agent answers each message as though it were the first thing anyone had ever said to it.
 
-An agent's instructions are an ordinary Blade view, which means you may pull live application data into them. Write yours in `resources/views/instructions/assistant.blade.php`:
+The default instructions are a plain string. Instructions may also be a Blade view, which lets you pull live application data into them. Return `view('instructions.assistant')` from the `instructions` method and write the view in `resources/views/instructions/assistant.blade.php`:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
