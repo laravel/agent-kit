@@ -1,9 +1,9 @@
 <?php
 
-use App\Ai\Agents\MyAgent;
+use App\Ai\Agents\Assistant;
 
 it('is helpful', function () {
-    expect(MyAgent::class)
+    expect(Assistant::class)
         ->prompt('Are you a helpful assistant?')
         ->toBeCorrect(expected: 'Yes');
 });

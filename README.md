@@ -41,7 +41,7 @@ The rest of this guide builds a small agent that answers weather questions in Sl
 
 ### Writing the Agent
 
-A fresh application already contains an agent at `app/Ai/Agents/MyAgent.php`, and that is the one this guide builds on. It is a small class describing what the agent knows and what it can do:
+A fresh application already contains an agent at `app/Ai/Agents/Assistant.php`, and that is the one this guide builds on. It is a small class describing what the agent knows and what it can do:
 
 ```php
 namespace App\Ai\Agents;
@@ -55,7 +55,7 @@ use Laravel\Ai\Promptable;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
 
-class MyAgent implements Agent, Conversational, HasTools
+class Assistant implements Agent, Conversational, HasTools
 {
     use Promptable, RemembersConversations;
 
@@ -64,7 +64,7 @@ class MyAgent implements Agent, Conversational, HasTools
      */
     public function instructions(): Stringable|string
     {
-        return view('instructions.my-agent');
+        return view('instructions.assistant');
     }
 
     /**
@@ -83,7 +83,7 @@ class MyAgent implements Agent, Conversational, HasTools
 
 The `RemembersConversations` trait, paired with the `Conversational` contract, gives the agent a durable memory. Keep both on any agent that talks in a chat window: without them the agent answers each message as though it were the first thing anyone had ever said to it.
 
-An agent's instructions are an ordinary Blade view, which means you may pull live application data into them. Write yours in `resources/views/instructions/my-agent.blade.php`:
+An agent's instructions are an ordinary Blade view, which means you may pull live application data into them. Write yours in `resources/views/instructions/assistant.blade.php`:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -178,7 +178,7 @@ public function tools(): iterable
 }
 ```
 
-The model calls a tool by its class name, so the agent's instructions may now insist on it. In full, `resources/views/instructions/my-agent.blade.php` now reads:
+The model calls a tool by its class name, so the agent's instructions may now insist on it. In full, `resources/views/instructions/assistant.blade.php` now reads:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -200,10 +200,10 @@ You may add a `name` method to a tool to have the model call it something else.
 An agent becomes a chat bot in your application's `routes/bot.php` file. Give it a name, the agent class, and the connections it listens on:
 
 ```php
-use App\Ai\Agents\MyAgent;
+use App\Ai\Agents\Assistant;
 use Laravel\Converse\Facades\Converse;
 
-Converse::agent('weather', MyAgent::class)
+Converse::agent('weather', Assistant::class)
     ->connection('slack');
 ```
 
@@ -349,10 +349,10 @@ The manifest above already carries the scopes and events behind every Converse f
 Tests live in `tests/Unit`, mirroring the structure of your `app` directory. Evals — tests that grade the agent's actual answers — live in `tests/Evals`:
 
 ```php
-use App\Ai\Agents\MyAgent;
+use App\Ai\Agents\Assistant;
 
 it('reports the weather for a city', function () {
-    expect(MyAgent::class)
+    expect(Assistant::class)
         ->prompt('Do I need a jacket in Lisbon?')
         ->toBeCorrect(expected: 'A current temperature for Lisbon');
 });

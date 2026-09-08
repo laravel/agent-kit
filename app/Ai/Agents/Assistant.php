@@ -11,7 +11,7 @@ use Laravel\Ai\Promptable;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
 
-class MyAgent implements Agent, Conversational, HasTools
+class Assistant implements Agent, Conversational, HasTools
 {
     use Promptable, RemembersConversations;
 
@@ -20,7 +20,7 @@ class MyAgent implements Agent, Conversational, HasTools
      */
     public function instructions(): Stringable|string
     {
-        return view('instructions.my-agent');
+        return view('instructions.assistant');
     }
 
     /**
