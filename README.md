@@ -227,47 +227,23 @@ Whatever you type reaches the agent as a direct message, and its answer is print
   It is 18°C and clearing in Lisbon, so a light jacket is plenty.
 ```
 
-Type `exit` to leave. Nothing needs to be running for this: no queue worker, no tunnel, and no Slack application.
+Type `exit` to leave. Nothing needs to be running for this: no queue worker, no deployment, and no Slack application.
 
-### Running the Agent
+### Deploying the Agent
 
-Start your application's development server, queue worker, and log viewer using the `dev` Composer script:
+Slack delivers its events over the public internet and verifies your webhook URL by calling it the moment the application is created, so your agent must already be running behind a public HTTPS URL before you visit api.slack.com. Deploy it to [Laravel Cloud](https://cloud.laravel.com) with a database and a queue worker.
 
-```bash
-composer dev
-```
-
-The queue worker is not optional. Converse acknowledges Slack's webhook immediately and performs the agent's turn on the queue, so a bot with no worker running will appear to ignore every message.
-
-### Exposing Your Application
-
-Slack delivers its events over the public internet and verifies your webhook URL by calling it the moment the application is created, so your agent must already be running behind a public HTTPS URL before you visit api.slack.com. A `localhost` address or a Herd `.test` domain will not do — Slack's servers cannot reach either one.
-
-[Expose](https://expose.dev) tunnels a public URL to your local development server. It ships with [Laravel Herd](https://herd.laravel.com), and may otherwise be installed globally via Composer:
-
-```bash
-composer global require exposedev/expose
-expose token your-expose-token
-expose share http://localhost:8000 --subdomain=weather-agent
-```
-
-Your token is shown on your Expose dashboard the first time you sign in. Leave the tunnel running alongside `composer dev`.
-
-The `--subdomain` option decides the host your bot answers on. Expose prints the public URL when the tunnel starts, and it includes the region it connected you to — something like `https://weather-agent.eu-1.sharedwithexpose.com`. Always copy the URL Expose prints rather than assuming the host, then append the bot's webhook path:
+Cloud gives your environment a free `laravel.cloud` domain, or you may attach a domain you own. Append the bot's webhook path to it:
 
 ```text
-https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+https://weather-agent.laravel.cloud/converse/weather/slack
 ```
-
-Subdomains are first come, first served across everyone sharing through Expose, so choose something specific to you — if the name is already in use, Expose reports an error and closes the connection. Choosing your own subdomain requires Expose Pro or your own Expose server. Without it, Expose invents a fresh subdomain such as `a1b2c3.eu-1.sharedwithexpose.com` on every run, which works just as well, but each restart means updating the request URL in your Slack application's settings and letting Slack verify it again.
-
-[ngrok](https://ngrok.com) does the same job with `ngrok http 8000`, as does any other tunnel you prefer.
 
 ### Connecting to Slack
 
 Converse receives Slack events through a Slack application you create in your own workspace. The fastest way to create one is from an application manifest, which fills in every scope and event your agent needs.
 
-Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the YAML manifest below, replacing every `weather` with your bot's name and the `request_url` host with your own tunnel's:
+Head to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select the workspace the bot should live in. Then, paste the YAML manifest below, replacing every `weather` with your bot's name and the `https://weather-agent.laravel.cloud` host with your environment's domain:
 
 ```yaml
 display_information:
@@ -278,7 +254,7 @@ features:
     always_online: true
   slash_commands:
     - command: /weather
-      url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+      url: https://weather-agent.laravel.cloud/converse/weather/slack
       description: Converse feature demos
       usage_hint: help
       should_escape: false
@@ -307,7 +283,7 @@ oauth_config:
   pkce_enabled: false
 settings:
   event_subscriptions:
-    request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+    request_url: https://weather-agent.laravel.cloud/converse/weather/slack
     bot_events:
       - app_mention
       - message.channels
@@ -318,7 +294,7 @@ settings:
       - reaction_removed
   interactivity:
     is_enabled: true
-    request_url: https://weather-agent.eu-1.sharedwithexpose.com/converse/weather/slack
+    request_url: https://weather-agent.laravel.cloud/converse/weather/slack
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false
@@ -336,7 +312,7 @@ SLACK_BOT_TOKEN=xoxb-your-bot-token
 SLACK_WEBHOOK_SECRET=your-signing-secret
 ```
 
-Restart `composer dev` so your application picks up the new environment values, and make sure your tunnel is still running. Then return to the **App Manifest** page and press **Click here to verify** in that warning. Slack calls your webhook, Converse answers the challenge, and the warning disappears. If it does not, the usual causes are a stale `composer dev` that has not read the new secret, a tunnel that has restarted onto a different subdomain, or a bot name in the URL that does not match the one registered in `routes/bot.php`.
+Add both values to your environment's variables in Cloud and redeploy. Then return to the **App Manifest** page and press **Click here to verify** in that warning. Slack calls your webhook, Converse answers the challenge, and the warning disappears. If it does not, the usual causes are an environment that has not been redeployed since you added the secret, or a bot name in the URL that does not match the one registered in `routes/bot.php`.
 
 Finally, invite the bot to the channels it should listen to by sending `/invite @weather` in each one. The bot receives direct messages without an invitation.
 
