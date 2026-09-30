@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('external_id');
             $table->string('type')->nullable();
             $table->string('agent_conversation_id')->nullable();
+            $table->json('pending_approvals')->nullable();
             $table->timestamp('subscribed_at')->nullable();
             $table->json('meta')->nullable();
             $table->timestamps();
@@ -36,7 +37,6 @@ return new class extends Migration
             $table->json('external_user')->nullable();
             $table->text('text');
             $table->string('type');
-            $table->json('meta')->nullable();
             $table->json('attachments')->nullable();
             $table->timestamp('external_sent_at', 6);
             $table->timestamp('external_edited_at', 6)->nullable();
