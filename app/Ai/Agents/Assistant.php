@@ -20,7 +20,7 @@ class Assistant implements Agent, Conversational, HasTools
      */
     public function instructions(): Stringable|string
     {
-        return <<<MD
+        return <<<'MD'
         You are a helpful assistant.
         MD;
     }
