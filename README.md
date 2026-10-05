@@ -249,6 +249,10 @@ Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**
 display_information:
   name: weather
 features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
   bot_user:
     display_name: weather
     always_online: true
