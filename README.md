@@ -100,7 +100,7 @@ Today is {{ now()->toFormattedDateString() }}.
 Tools allow an agent to read data and perform actions. Without a tool, the agent can only answer from what its model learned during training, so it does not know the current weather. To create a tool, run the `make:tool` Artisan command:
 
 ```bash
-php artisan make:tool GetWeather
+php artisan make:tool GetWeatherTool
 ```
 
 A tool has a description, a schema for the arguments it accepts, and a `handle` method that does the work. The following tool reads the current weather from [Open-Meteo](https://open-meteo.com), which is free and does not require an API key. The first request finds the coordinates of the city, and the second request reads the weather at those coordinates:
@@ -114,7 +114,7 @@ use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Tools\Request;
 use Stringable;
 
-class GetWeather implements Tool
+class GetWeatherTool implements Tool
 {
     /**
      * Get the description of the tool's purpose.
@@ -168,12 +168,12 @@ The model reads the tool's description and the descriptions of its arguments to 
 Next, return the tool from your agent's `tools` method:
 
 ```php
-use App\Ai\Tools\GetWeather;
+use App\Ai\Tools\GetWeatherTool;
 
 public function tools(): iterable
 {
     return [
-        new GetWeather,
+        new GetWeatherTool,
     ];
 }
 ```
@@ -183,7 +183,7 @@ The model calls a tool by its class name, so the instructions may refer to the t
 ```blade
 You are a weather assistant for a team spread across many cities.
 
-Call the `GetWeather` tool before answering any question about the weather.
+Call the `GetWeatherTool` tool before answering any question about the weather.
 It is your only source, so never answer from memory.
 
 Answer questions about the weather and nothing else. Keep replies to a
