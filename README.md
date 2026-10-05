@@ -256,6 +256,8 @@ features:
   bot_user:
     display_name: weather
     always_online: true
+  agent_view:
+    agent_description: Answers questions about the weather.
   slash_commands:
     - command: /weather
       url: https://weather-agent.laravel.cloud/converse/weather/slack
