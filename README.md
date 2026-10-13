@@ -243,68 +243,85 @@ https://weather-agent.laravel.cloud/converse/weather/slack
 
 Converse receives Slack events through a Slack application in your workspace. You may create this application from a manifest, which includes every scope and event your agent needs.
 
-Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select your workspace. Then, paste the following manifest, replacing each `weather` with your bot's name and `https://weather-agent.laravel.cloud` with your environment's domain:
+Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From a manifest**, and select your workspace. Then, paste the following JSON manifest, replacing each `weather` with your bot's name and `https://weather-agent.laravel.cloud` with your environment's domain:
 
-```yaml
-display_information:
-  name: weather
-features:
-  app_home:
-    home_tab_enabled: false
-    messages_tab_enabled: true
-    messages_tab_read_only_enabled: false
-  bot_user:
-    display_name: weather
-    always_online: true
-  agent_view:
-    agent_description: Answers questions about the weather.
-  slash_commands:
-    - command: /weather
-      url: https://weather-agent.laravel.cloud/converse/weather/slack
-      description: Talk to the weather bot
-      usage_hint: help
-      should_escape: false
-oauth_config:
-  scopes:
-    bot:
-      - app_mentions:read
-      - assistant:write
-      - channels:history
-      - channels:read
-      - chat:write
-      - chat:write.public
-      - commands
-      - files:read
-      - files:write
-      - groups:history
-      - groups:read
-      - im:history
-      - im:read
-      - im:write
-      - mpim:history
-      - mpim:read
-      - reactions:read
-      - reactions:write
-      - users:read
-  pkce_enabled: false
-settings:
-  event_subscriptions:
-    request_url: https://weather-agent.laravel.cloud/converse/weather/slack
-    bot_events:
-      - app_mention
-      - message.channels
-      - message.groups
-      - message.im
-      - message.mpim
-      - reaction_added
-      - reaction_removed
-  interactivity:
-    is_enabled: true
-    request_url: https://weather-agent.laravel.cloud/converse/weather/slack
-  org_deploy_enabled: false
-  socket_mode_enabled: false
-  token_rotation_enabled: false
-  is_mcp_enabled: false
+```json
+{
+  "display_information": {
+    "name": "weather"
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": false,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "weather",
+      "always_online": true
+    },
+    "agent_view": {
+      "agent_description": "Answers questions about the weather."
+    },
+    "slash_commands": [
+      {
+        "command": "/weather",
+        "url": "https://weather-agent.laravel.cloud/converse/weather/slack",
+        "description": "Talk to the weather bot",
+        "usage_hint": "help",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "assistant:write",
+        "channels:history",
+        "channels:read",
+        "chat:write",
+        "chat:write.public",
+        "commands",
+        "files:read",
+        "files:write",
+        "groups:history",
+        "groups:read",
+        "im:history",
+        "im:read",
+        "im:write",
+        "mpim:history",
+        "mpim:read",
+        "reactions:read",
+        "reactions:write",
+        "users:read"
+      ]
+    },
+    "pkce_enabled": false
+  },
+  "settings": {
+    "event_subscriptions": {
+      "request_url": "https://weather-agent.laravel.cloud/converse/weather/slack",
+      "bot_events": [
+        "app_mention",
+        "message.channels",
+        "message.groups",
+        "message.im",
+        "message.mpim",
+        "reaction_added",
+        "reaction_removed"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://weather-agent.laravel.cloud/converse/weather/slack"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false,
+    "is_mcp_enabled": false
+  }
+}
 ```
 
 The three request URLs are the same, because Converse receives events, button clicks, and slash commands on the `/converse/{bot}/{connection}` route. Interactivity sends button clicks to your agent. Without it, the buttons on the approval cards that Converse sends before a sensitive tool runs do nothing.
