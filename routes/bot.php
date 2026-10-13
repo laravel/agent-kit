@@ -4,6 +4,6 @@ use App\Ai\Agents\Assistant;
 use Laravel\Converse\Facades\Converse;
 
 Converse::agent('assistant', Assistant::class)
-    ->connection([
+    ->connections([
         // 'slack', 'telegram',
     ]);
