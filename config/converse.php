@@ -55,6 +55,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Database Storage
+    |--------------------------------------------------------------------------
+    |
+    | Converse stores durable threads and their full message transcripts using
+    | the database connection configured below. When this option is null, the
+    | application's default database connection will be used automatically.
+    |
+    */
+
+    'storage' => [
+        'connection' => env('CONVERSE_DB_CONNECTION'),
+        'retention' => env('CONVERSE_STORAGE_RETENTION', 60),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Queue Connection
     |--------------------------------------------------------------------------
     |
@@ -67,6 +83,38 @@ return [
     'queue' => [
         'connection' => env('CONVERSE_QUEUE_CONNECTION'),
         'name' => env('CONVERSE_QUEUE_NAME'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Inbound Attachments
+    |--------------------------------------------------------------------------
+    |
+    | Files that arrive on a message are downloaded once and staged on the disk
+    | configured below before any handler runs. It follows your application's
+    | own filesystem disk unless you point it somewhere else.
+    |
+    | Keep that disk private: these are files your users uploaded. Media types
+    | outside the allow-list below are discarded rather than staged.
+    |
+    */
+
+    'attachments' => [
+        'disk' => env('CONVERSE_ATTACHMENTS_DISK', env('FILESYSTEM_DISK')),
+        'path' => env('CONVERSE_ATTACHMENTS_PATH', 'converse/attachments'),
+        'max_bytes' => env('CONVERSE_ATTACHMENTS_MAX_BYTES', 10485760),
+        'max_files' => env('CONVERSE_ATTACHMENTS_MAX_FILES', 5),
+        'timeout' => env('CONVERSE_ATTACHMENTS_TIMEOUT', 30),
+
+        'mime_types' => [
+            'image/jpeg',
+            'image/png',
+            'image/gif',
+            'image/webp',
+            'application/pdf',
+            'text/plain',
+            'text/csv',
+        ],
     ],
 
     /*
@@ -85,7 +133,50 @@ return [
         'timeout' => env('CONVERSE_PROCESSING_TIMEOUT', 60),
         'lock_ttl' => env('CONVERSE_PROCESSING_LOCK_TTL', 90),
         'lock_wait' => env('CONVERSE_PROCESSING_LOCK_WAIT', 60),
+        'dedupe_ttl' => env('CONVERSE_PROCESSING_DEDUPE_TTL', 86400),
         'approval_ttl' => env('CONVERSE_PROCESSING_APPROVAL_TTL', 3600),
+        'max_attempts' => env('CONVERSE_PROCESSING_MAX_ATTEMPTS', 3),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Action Callbacks
+    |--------------------------------------------------------------------------
+    |
+    | Card buttons with a callback URL deliver each click there as a signed POST
+    | request from your queue. The signing secret falls back to the app key,
+    | and the queue falls back to the queue connection configured above.
+    |
+    */
+
+    'callbacks' => [
+        'signing_secret' => env('CONVERSE_CALLBACKS_SIGNING_SECRET', ''),
+        'ttl' => env('CONVERSE_CALLBACKS_TTL', 2592000),
+        'timeout' => env('CONVERSE_CALLBACKS_TIMEOUT', 10),
+        'tries' => env('CONVERSE_CALLBACKS_TRIES', 3),
+        'backoff' => [10, 60, 300],
+
+        'queue' => [
+            'connection' => env('CONVERSE_CALLBACKS_QUEUE_CONNECTION'),
+            'name' => env('CONVERSE_CALLBACKS_QUEUE_NAME'),
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Bot Schedules
+    |--------------------------------------------------------------------------
+    |
+    | Schedules registered on your bots are run through Laravel's task scheduler.
+    | Here you may disable them all, set the timezone they are evaluated in,
+    | and choose how long, in seconds, a resolved destination stays cached.
+    |
+    */
+
+    'schedules' => [
+        'enabled' => env('CONVERSE_SCHEDULES_ENABLED', true),
+        'timezone' => env('CONVERSE_SCHEDULES_TIMEZONE'),
+        'resolution_ttl' => env('CONVERSE_SCHEDULES_RESOLUTION_TTL', 86400),
     ],
 
 ];
