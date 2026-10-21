@@ -17,7 +17,7 @@
 <a name="introduction"></a>
 ## Introduction
 
-[Agent Kit](https://github.com/laravel/agent-kit) gives you a head start on building AI agents that work alongside your team in Slack and Telegram. Agent Kit is built on the [Laravel AI SDK](/docs/{{version}}/ai-sdk), which you will use to write your agents and their tools, and [Laravel Converse](/docs/{{version}}/converse), which connects your agents to chat platforms. Conversation memory, webhooks, and queue processing are already configured, so you may focus on building your agent.
+[Agent Kit](https://github.com/laravel/agent-kit) gives you a head start on building AI agents that work alongside your team in Slack, Telegram, and GitHub. Agent Kit is built on the [Laravel AI SDK](/docs/{{version}}/ai-sdk), which you will use to write your agents and their tools, and [Laravel Converse](/docs/{{version}}/converse), which connects your agents to chat platforms. Conversation memory, webhooks, and queue processing are already configured, so you may focus on building your agent.
 
 Agent Kit does not include a frontend or authentication. If you would like to chat with an agent from your own application's pages, you may start from one of Laravel's [starter kits](/docs/{{version}}/starter-kits) and follow the Converse [web chat documentation](/docs/{{version}}/converse#web-chat).
 
@@ -444,14 +444,14 @@ Now that your agent is answering questions in Slack, you may be wondering what t
 
 The [Converse documentation](/docs/{{version}}/converse) covers what a bot may do in a chat, such as sending cards, handling slash commands, and reacting to messages. Its [AI agents](/docs/{{version}}/converse#ai-agents) section covers [agent tools](/docs/{{version}}/converse#agent-tools), [tool approvals](/docs/{{version}}/converse#tool-approvals), and [scheduled turns](/docs/{{version}}/converse#scheduled-turns).
 
-If you would like your bot to listen on [Telegram](/docs/{{version}}/converse#telegram) as well, configure a Telegram bot and add the `telegram` connection to the bot:
+If you would like your bot to listen on [Telegram](/docs/{{version}}/converse#telegram) or [GitHub](/docs/{{version}}/converse#github) as well, configure a Telegram bot or a [GitHub App](/docs/{{version}}/converse#creating-a-github-app) and add its connection to the bot:
 
 ```php
 use App\Ai\Agents\Assistant;
 use Laravel\Converse\Facades\Converse;
 
 Converse::agent('weather', Assistant::class)
-    ->connection('slack', 'telegram');
+    ->connection('slack', 'telegram', 'github');
 ```
 
 Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). The [`clients`](/docs/{{version}}/mcp#named-clients) option in your application's `config/mcp.php` configuration file defines connections to MCP servers, such as GitHub and Linear. Your agent may use the tools of these servers by returning them from its `tools` method:
