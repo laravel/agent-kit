@@ -103,7 +103,7 @@ class Assistant implements Agent, Conversational, HasTools
     public function tools(): iterable
     {
         return [
-            //
+            // ...Mcp::client('github')->tools(),
         ];
     }
 }
@@ -138,7 +138,7 @@ public function instructions(): Stringable|string
 <a name="giving-the-agent-a-tool"></a>
 ### Giving the Agent a Tool
 
-Tools allow an agent to read data and take actions. Without a tool, the agent only knows what its model learned during training, so it has no way of knowing today's weather. To create a tool, run the `make:tool` Artisan command:
+Tools allow an agent to read data and take actions. Without a tool, the agent only knows what its model learned during training, so it has no way of knowing today's weather. To create a tool, you may use the `make:tool` Artisan command:
 
 ```shell
 php artisan make:tool CurrentWeatherTool
@@ -264,6 +264,16 @@ To confirm the bot has been registered, you may run the `converse:list` Artisan 
 php artisan converse:list
 ```
 
+The command will list the `weather` bot as an `agent` bot that listens on the `slack` and `terminal` connections. Every bot listens on the `terminal` connection, which is used by the `converse:chat` command:
+
+```text
++---------+-------+-------------------------+-----------------+----------+-----------+
+| Bot     | Kind  | Handlers                | Connections     | Debounce | Schedules |
++---------+-------+-------------------------+-----------------+----------+-----------+
+| weather | agent | App\Ai\Agents\Assistant | slack, terminal | 0s       | -         |
++---------+-------+-------------------------+-----------------+----------+-----------+
+```
+
 <a name="chatting-with-the-agent"></a>
 ### Chatting With the Agent
 
@@ -273,7 +283,7 @@ Before we connect the agent to Slack, we will chat with it in the terminal using
 php artisan converse:chat weather
 ```
 
-Type a message, and the command will display each tool the agent uses, followed by the agent's answer:
+Type a message, and the command will display each tool the agent uses, followed by the agent's answer and the number of tokens the answer used:
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -287,6 +297,8 @@ Type a message, and the command will display each tool the agent uses, followed 
 
   weather ───────────────────────────────────────────────────────
   It is 18°C and breezy in Lisbon, so a light jacket is enough.
+
+  498 tokens · 2.4s
 ```
 
 To leave the chat, type `exit`.
@@ -322,8 +334,10 @@ composer test -- --evals
 
 Slack sends a verification request to your webhook URL, so your application must be available at a public HTTPS URL before we connect it to Slack. For this reason, you should deploy your application to [Laravel Cloud](https://cloud.laravel.com) with a database and a queue worker. A queue worker is required since Converse handles each Slack event on your queue.
 
+Laravel Cloud deploys your application from a Git repository. So, push your application to GitHub, GitLab, or Bitbucket, and create a Laravel Cloud application from the repository. Then, attach a database to the application's environment and enable a queue worker.
+
 > [!NOTE]
-> If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. Then, expose the server using a tunnel such as `ngrok http 8000`. In the steps below, use the tunnel's HTTPS URL in place of your domain, and add each variable to your `.env` file instead of your Laravel Cloud environment.
+> If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. This command requires [Node.js](https://nodejs.org), since it runs the development processes using `npx`. Then, expose the server using a tunnel such as `ngrok http 8000`. In the steps below, use the tunnel's HTTPS URL in place of your domain, and add each variable to your `.env` file instead of your Laravel Cloud environment.
 
 Once your application has been deployed, add your `OPENAI_API_KEY` value to your Laravel Cloud environment's variables and redeploy your application.
 
@@ -454,7 +468,7 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack', 'telegram', 'github');
 ```
 
-Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). The [`clients`](/docs/{{version}}/mcp#named-clients) option in your application's `config/mcp.php` configuration file defines connections to MCP servers, such as GitHub and Linear. Your agent may use the tools of these servers by returning them from its `tools` method:
+Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). Your application's `config/mcp.php` configuration file already defines [named MCP clients](/docs/{{version}}/mcp#named-clients) for servers such as GitHub and Linear, and your agent may use the tools of these servers by returning them from its `tools` method:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;

@@ -33,7 +33,7 @@ class Assistant implements Agent, Conversational, HasTools
     public function tools(): iterable
     {
         return [
-            //...Mcp::client('github')->tools(),
+            // ...Mcp::client('github')->tools(),
         ];
     }
 }
