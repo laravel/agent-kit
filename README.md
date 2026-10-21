@@ -283,7 +283,7 @@ Before we connect the agent to Slack, we will chat with it in the terminal using
 php artisan converse:chat weather
 ```
 
-Type a message, and the command will display each tool the agent uses, followed by the agent's answer and the number of tokens the answer used:
+Type a message, and the command will display each tool the agent uses, followed by the agent's answer, the number of output tokens, and the time the answer took:
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -301,7 +301,7 @@ Type a message, and the command will display each tool the agent uses, followed 
   498 tokens · 2.4s
 ```
 
-To leave the chat, type `exit`.
+To leave the chat, type `exit` or press the escape key.
 
 <a name="evaluating-the-agent"></a>
 ### Evaluating the Agent
@@ -320,6 +320,8 @@ it('reports the weather for a city', function () {
 });
 ```
 
+An eval prompts the `Assistant` class directly, outside of a chat, so the agent will not receive the [tools that Converse provides](/docs/{{version}}/converse#agent-tools) in a thread, such as `ListMessages`.
+
 By default, Pest will skip your evals. You may run them by passing the `--evals` option to the `test` Composer script:
 
 ```shell
@@ -334,7 +336,7 @@ composer test -- --evals
 
 Slack sends a verification request to your webhook URL, so your application must be available at a public HTTPS URL before we connect it to Slack. For this reason, you should deploy your application to [Laravel Cloud](https://cloud.laravel.com) with a database and a queue worker. A queue worker is required since Converse handles each Slack event on your queue.
 
-Laravel Cloud deploys your application from a Git repository. So, push your application to GitHub, GitLab, or Bitbucket, and create a Laravel Cloud application from the repository. Then, attach a database to the application's environment and enable a queue worker.
+Laravel Cloud deploys your application from a Git repository, so you should push your application to GitHub, GitLab, or Bitbucket and create a Laravel Cloud application from the repository. Then, attach a database to the application's environment and enable a queue worker.
 
 > [!NOTE]
 > If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. This command requires [Node.js](https://nodejs.org), since it runs the development processes using `npx`. Then, expose the server using a tunnel such as `ngrok http 8000`. In the steps below, use the tunnel's HTTPS URL in place of your domain, and add each variable to your `.env` file instead of your Laravel Cloud environment.
@@ -468,7 +470,7 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack', 'telegram', 'github');
 ```
 
-Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). Your application's `config/mcp.php` configuration file already defines [named MCP clients](/docs/{{version}}/mcp#named-clients) for servers such as GitHub and Linear, and your agent may use the tools of these servers by returning them from its `tools` method:
+Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). Your application's `config/mcp.php` configuration file already defines MCP clients for servers such as GitHub and Linear. Your agent may use the [tools of these servers](/docs/{{version}}/ai-sdk#mcp-tools) by returning them from its `tools` method:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
