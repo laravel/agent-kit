@@ -141,10 +141,10 @@ public function instructions(): Stringable|string
 Tools allow an agent to read data and take actions. Without a tool, the agent only knows what its model learned during training, so it has no way of knowing today's weather. To create a tool, run the `make:tool` Artisan command:
 
 ```shell
-php artisan make:tool CurrentWeather
+php artisan make:tool CurrentWeatherTool
 ```
 
-A tool has a description, a schema for its arguments, and a `handle` method that performs the tool's work. Our tool will retrieve the current weather from [Open-Meteo](https://open-meteo.com), which is free and does not require an API key. Replace the contents of `app/Ai/Tools/CurrentWeather.php` with the following code:
+A tool has a description, a schema for its arguments, and a `handle` method that performs the tool's work. Our tool will retrieve the current weather from [Open-Meteo](https://open-meteo.com), which is free and does not require an API key. Replace the contents of `app/Ai/Tools/CurrentWeatherTool.php` with the following code:
 
 ```php
 <?php
@@ -157,7 +157,7 @@ use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Tools\Request;
 use Stringable;
 
-class CurrentWeather implements Tool
+class CurrentWeatherTool implements Tool
 {
     /**
      * Get the description of the tool's purpose.
@@ -211,7 +211,7 @@ As you can see, the first request finds the city's coordinates, while the second
 Next, return the tool from the agent's `tools` method:
 
 ```php
-use App\Ai\Tools\CurrentWeather;
+use App\Ai\Tools\CurrentWeatherTool;
 
 /**
  * Get the tools available to the agent.
@@ -221,17 +221,17 @@ use App\Ai\Tools\CurrentWeather;
 public function tools(): iterable
 {
     return [
-        new CurrentWeather,
+        new CurrentWeatherTool,
     ];
 }
 ```
 
-Finally, the model knows each tool by its class name, so you may tell the agent to use the `CurrentWeather` tool. Replace the contents of `resources/views/instructions/assistant.blade.php` with the following instructions:
+Finally, the model knows each tool by its class name, so you may tell the agent to use the `CurrentWeatherTool` tool. Replace the contents of `resources/views/instructions/assistant.blade.php` with the following instructions:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
 
-Use the `CurrentWeather` tool before answering any question about the weather.
+Use the `CurrentWeatherTool` tool before answering any question about the weather.
 It is your only source, so never answer from memory.
 
 Answer questions about the weather and nothing else. Keep replies to a
@@ -281,8 +281,8 @@ Type a message, and the command will display each tool the agent uses, followed 
  └──────────────────────────────────────────────────────────────┘
 
   ⋮ is thinking...
-  ⋮ Running CurrentWeather...
-  ⏺ CurrentWeather(city: "Lisbon") 812ms
+  ⋮ Running CurrentWeatherTool...
+  ⏺ CurrentWeatherTool(city: "Lisbon") 812ms
     ⎿ Lisbon, Portugal: 18.4°C, wind 12.6 km/h.
 
   weather ───────────────────────────────────────────────────────
@@ -435,7 +435,7 @@ Once you have redeployed your application, click **Click here to verify** in the
 
 Next, invite the bot to each channel it should read by sending `/invite @weather` in the channel. The bot receives direct messages without an invitation.
 
-Now, mention the bot in one of those channels. While the tool runs, the bot will display the status "Running CurrentWeather...". Then, the bot will reply in the thread.
+Now, mention the bot in one of those channels. While the tool runs, the bot will display the status "Running CurrentWeatherTool...". Then, the bot will reply in the thread.
 
 <a name="next-steps"></a>
 ## Next Steps
@@ -457,7 +457,7 @@ Converse::agent('weather', Assistant::class)
 Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). The [`clients`](/docs/{{version}}/mcp#named-clients) option in your application's `config/mcp.php` configuration file defines connections to MCP servers, such as GitHub and Linear. Your agent may use the tools of these servers by returning them from its `tools` method:
 
 ```php
-use App\Ai\Tools\CurrentWeather;
+use App\Ai\Tools\CurrentWeatherTool;
 use Laravel\Mcp\Facades\Mcp;
 
 /**
@@ -468,7 +468,7 @@ use Laravel\Mcp\Facades\Mcp;
 public function tools(): iterable
 {
     return [
-        new CurrentWeather,
+        new CurrentWeatherTool,
         ...Mcp::client('github')->tools(),
     ];
 }
