@@ -32,7 +32,7 @@ In addition, if you would like AI clients such as ChatGPT and Claude to interact
 <a name="building-a-new-agent"></a>
 ## Building a New Agent
 
-**If you are building a new agent, you should start from [Agent Kit](/docs/{{version}}/agent-kit).** Agent Kit is a new Laravel application that comes with everything an agent needs already installed and configured: the AI SDK for writing your agent and its tools, Converse for connecting it to Slack, Telegram, and GitHub, Laravel MCP for using the tools of MCP servers, and Laravel Boost for your coding agents. Conversation memory, webhooks, and queue processing are also ready to go.
+**If you are building a new agent, you should start from [Agent Kit](/docs/{{version}}/agent-kit).** Agent Kit is a new Laravel application starter kit that comes with everything an agent needs already installed and configured: the AI SDK for writing your agent and its tools, Converse for connecting it to Slack, Telegram, and GitHub, Laravel MCP for using the tools of MCP servers, and Laravel Boost for your coding agents. Conversation memory, webhooks, and queue processing are also ready to go.
 
 Instead of installing and configuring each package yourself, you create one application with a single command and start writing your agent right away.
 
