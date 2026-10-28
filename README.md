@@ -339,7 +339,7 @@ Slack sends a verification request to your webhook URL, so your application must
 Laravel Cloud deploys your application from a Git repository, so you should push your application to GitHub, GitLab, or Bitbucket and create a Laravel Cloud application from the repository. Then, attach a database to the application's environment and enable a queue worker.
 
 > [!NOTE]
-> If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. This command requires [Node.js](https://nodejs.org), since it runs the development processes using `npx`. Then, expose the server using a tunnel such as `ngrok http 8000`. In the steps below, use the tunnel's HTTPS URL in place of your domain, and add each variable to your `.env` file instead of your Laravel Cloud environment.
+> If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. This command requires [Node.js](https://nodejs.org), since it runs the development processes using `npx`. Then, expose the server using a tunnel such as [Expose](https://expose.dev), [ngrok](https://ngrok.com), or [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/). When the setup command below asks for your application's URL, enter the tunnel's HTTPS URL.
 
 Once your application has been deployed, add your `OPENAI_API_KEY` value to your Laravel Cloud environment's variables and redeploy your application.
 
@@ -352,106 +352,22 @@ https://weather-agent.laravel.cloud/converse/weather/slack
 <a name="connecting-the-agent-to-slack"></a>
 ### Connecting the Agent to Slack
 
-Converse receives Slack events through a Slack App in your workspace. We will create the Slack App from a manifest, which contains every scope and event the agent needs.
+Converse connects your bot to a chat platform using the `converse:setup` Artisan command. Before running the command, the bot must be registered on the platform's connection in your `routes/bot.php` file, since Converse responds to webhooks for any other connection with a `404` status code. Then, run the command with the connection's name:
 
-Open [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App**. Choose **From a manifest**, and select your workspace. Then, paste the following manifest. If your environment uses a different domain, replace `https://weather-agent.laravel.cloud` with your domain:
-
-```json
-{
-    "display_information": {
-        "name": "weather"
-    },
-    "features": {
-        "app_home": {
-            "home_tab_enabled": false,
-            "messages_tab_enabled": true,
-            "messages_tab_read_only_enabled": false
-        },
-        "bot_user": {
-            "display_name": "weather",
-            "always_online": true
-        },
-        "agent_view": {
-            "agent_description": "Answers questions about the weather."
-        },
-        "slash_commands": [
-            {
-                "command": "/weather",
-                "url": "https://weather-agent.laravel.cloud/converse/weather/slack",
-                "description": "Talk to the weather bot",
-                "usage_hint": "help",
-                "should_escape": false
-            }
-        ]
-    },
-    "oauth_config": {
-        "scopes": {
-            "bot": [
-                "app_mentions:read",
-                "assistant:write",
-                "channels:history",
-                "channels:read",
-                "chat:write",
-                "chat:write.public",
-                "commands",
-                "files:read",
-                "files:write",
-                "groups:history",
-                "groups:read",
-                "im:history",
-                "im:read",
-                "im:write",
-                "mpim:history",
-                "mpim:read",
-                "reactions:read",
-                "reactions:write",
-                "users:read"
-            ]
-        },
-        "pkce_enabled": false
-    },
-    "settings": {
-        "event_subscriptions": {
-            "request_url": "https://weather-agent.laravel.cloud/converse/weather/slack",
-            "bot_events": [
-                "app_mention",
-                "message.channels",
-                "message.groups",
-                "message.im",
-                "message.mpim",
-                "reaction_added",
-                "reaction_removed"
-            ]
-        },
-        "interactivity": {
-            "is_enabled": true,
-            "request_url": "https://weather-agent.laravel.cloud/converse/weather/slack"
-        },
-        "org_deploy_enabled": false,
-        "socket_mode_enabled": false,
-        "token_rotation_enabled": false,
-        "is_mcp_enabled": false
-    }
-}
+```shell
+php artisan converse:setup slack
 ```
 
-Once the Slack App has been created, Slack will warn you that the request URL is not verified. This warning is expected, since Converse rejects Slack's verification request until you add the signing secret to your environment.
-
-On your Slack App's **Install App** page, install the Slack App in your workspace and copy the "Bot User OAuth Token", which begins with `xoxb-`. Then, copy the "Signing Secret" from the **Basic Information** page. Add both values to your Laravel Cloud environment's variables:
-
-```ini
-SLACK_BOT_TOKEN=xoxb-your-bot-token
-SLACK_WEBHOOK_SECRET=your-signing-secret
-```
-
-Once you have redeployed your application, click **Click here to verify** in the warning on the **App Manifest** page. Slack will send the verification request again, Converse will answer it, and Slack will mark the request URL as verified.
+The command walks you through creating the Slack App, writes its credentials to your `.env` file, and points the Slack App at your bot's webhook URL. Once you have deployed your application, add the variables the command wrote to your Laravel Cloud environment's variables and redeploy. Then, run the command again and enter your deployed URL. You should also run the command again whenever the URL changes.
 
 > [!NOTE]
-> If the verification fails, ensure that you have redeployed your application after adding the signing secret and that the bot's name in the URL matches the name in your `routes/bot.php` file. If the bot does not reply to a mention, ensure that your environment has a running queue worker and that your `OPENAI_API_KEY` variable has been set.
+> If the bot does not reply to a mention, ensure that your environment has a running queue worker and that your `OPENAI_API_KEY` variable has been set.
 
 Next, invite the bot to each channel it should read by sending `/invite @weather` in the channel. The bot receives direct messages without an invitation.
 
 Now, mention the bot in one of those channels. While the tool runs, the bot will display the status "Running CurrentWeatherTool...". Then, the bot will reply in the thread.
+
+The command does not create slash commands, so you should add them on your Slack App's **Slash Commands** page. Running the command again points them at the new URL as well.
 
 <a name="next-steps"></a>
 ## Next Steps
@@ -460,7 +376,7 @@ Now that your agent is answering questions in Slack, you may be wondering what t
 
 The [Converse documentation](/docs/{{version}}/converse) covers what a bot may do in a chat, such as sending cards, handling slash commands, and reacting to messages. Its [AI agents](/docs/{{version}}/converse#ai-agents) section covers [agent tools](/docs/{{version}}/converse#agent-tools), [tool approvals](/docs/{{version}}/converse#tool-approvals), and [scheduled turns](/docs/{{version}}/converse#scheduled-turns).
 
-If you would like your bot to listen on [Telegram](/docs/{{version}}/converse#telegram) or [GitHub](/docs/{{version}}/converse#github) as well, configure a Telegram bot or a [GitHub App](/docs/{{version}}/converse#creating-a-github-app) and add its connection to the bot:
+If you would like your bot to listen on [Telegram](/docs/{{version}}/converse#telegram) or [GitHub](/docs/{{version}}/converse#github) as well, add its connection to the bot:
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -469,6 +385,8 @@ use Laravel\Converse\Facades\Converse;
 Converse::agent('weather', Assistant::class)
     ->connection('slack', 'telegram', 'github');
 ```
+
+Then, run the `converse:setup` command for each new connection, such as `php artisan converse:setup telegram`.
 
 Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). Your application's `config/mcp.php` configuration file already defines MCP clients for servers such as GitHub and Linear. Your agent may use the [tools of these servers](/docs/{{version}}/ai-sdk#mcp-tools) by returning them from its `tools` method:
 
