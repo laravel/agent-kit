@@ -1,3 +1,45 @@
+# AI: Getting Started
+
+- [Introduction](#ai-introduction)
+- [Adding AI to an Existing Application](#adding-ai-to-an-existing-application)
+- [Building a New Agent](#building-a-new-agent)
+
+<a name="ai-introduction"></a>
+## Introduction
+
+Laravel provides first-party packages for building AI into your applications, whether you are adding a single AI feature to an existing application or building an agent from the ground up. Each package handles one part of the work, and you may use them on their own or together:
+
+<div class="content-list" markdown="1">
+
+- [Laravel AI SDK](/docs/{{version}}/ai-sdk) provides a unified API for AI providers such as OpenAI, Anthropic, and Gemini. You will use the AI SDK to write agents and their tools, generate images, transcribe audio, create embeddings, and more.
+- [Laravel Converse](/docs/{{version}}/converse) connects your agents to Slack, Telegram, GitHub, and a chat on your application's own pages.
+- [Laravel MCP](/docs/{{version}}/mcp) allows AI clients, such as ChatGPT and Claude, to interact with your application, and allows your agents to use the tools of other MCP servers.
+- [Laravel Boost](/docs/{{version}}/boost) helps coding agents, such as Claude Code and Cursor, write high-quality Laravel code.
+
+</div>
+
+Typically, where you start depends on whether you are adding AI to an existing application or building a new agent.
+
+<a name="adding-ai-to-an-existing-application"></a>
+## Adding AI to an Existing Application
+
+If you would like to add AI to an existing Laravel application, you should start with the [AI SDK](/docs/{{version}}/ai-sdk). The AI SDK is all you need to use AI within your application's code, such as to summarize documents, classify support tickets, or answer questions using your own data.
+
+If you would also like your agents to talk with your users in Slack, Telegram, GitHub, or a chat on your application's pages, you may add [Converse](/docs/{{version}}/converse) to your application. Converse is optional, and you may add it at any time.
+
+In addition, if you would like AI clients such as ChatGPT and Claude to interact with your application, such as to read your application's data or to take actions on behalf of your users, you may add [Laravel MCP](/docs/{{version}}/mcp). Using Laravel MCP, you may expose your application's features as tools, resources, and prompts that these clients may use. Laravel MCP also works in the other direction: your agents may [connect to other MCP servers](/docs/{{version}}/mcp#client), such as GitHub or Linear, and use their tools.
+
+<a name="building-a-new-agent"></a>
+## Building a New Agent
+
+**If you are building a new agent, you should start from [Agent Kit](/docs/{{version}}/agent-kit).** Agent Kit is a new Laravel application that comes with everything an agent needs already installed and configured: the AI SDK for writing your agent and its tools, Converse for connecting it to Slack, Telegram, and GitHub, Laravel MCP for using the tools of MCP servers, and Laravel Boost for your coding agents. Conversation memory, webhooks, and queue processing are also ready to go.
+
+Instead of installing and configuring each package yourself, you create one application with a single command and start writing your agent right away.
+
+Agent Kit does not include a web interface. If your agent should also chat with users on your application's own pages, you should start from one of Laravel's [starter kits](/docs/{{version}}/starter-kits) and add the AI SDK and Converse instead.
+
+---
+
 # Agent Kit
 
 - [Introduction](#introduction)
