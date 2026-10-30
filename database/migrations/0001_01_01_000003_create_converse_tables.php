@@ -22,7 +22,6 @@ return new class extends Migration
             $table->string('type')->nullable();
             $table->string('agent_conversation_id')->nullable();
             $table->json('pending_approvals')->nullable();
-            $table->unsignedInteger('last_event_sequence')->default(0);
             $table->timestamp('subscribed_at')->nullable();
             $table->json('meta')->nullable();
             $table->timestamps();
