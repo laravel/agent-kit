@@ -73,7 +73,8 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [],
+            "starter-kit": "laravel/agent-kit"
         }
     },
     "config": {
