@@ -7,36 +7,34 @@
 <a name="ai-introduction"></a>
 ## Introduction
 
-Laravel provides first-party packages for building AI into your applications, whether you are adding a single AI feature to an existing application or building an agent from the ground up. Each package handles one part of the work, and you may use them on their own or together:
+Laravel offers first-party packages for building AI into your applications, whether you're adding a single AI feature to an existing application or building a standalone agent from scratch. Each package handles one part of the work, and you may use them on their own or together:
 
 <div class="content-list" markdown="1">
 
-- [Laravel AI SDK](/docs/{{version}}/ai-sdk) provides a unified API for AI providers such as OpenAI, Anthropic, and Gemini. You will use the AI SDK to write agents and their tools, generate images, transcribe audio, create embeddings, and more.
-- [Laravel Converse](/docs/{{version}}/converse) connects your agents to Slack, Telegram, GitHub, and a chat on your application's own pages.
-- [Laravel MCP](/docs/{{version}}/mcp) allows AI clients, such as ChatGPT and Claude, to interact with your application, and allows your agents to use the tools of other MCP servers.
-- [Laravel Boost](/docs/{{version}}/boost) helps coding agents, such as Claude Code and Cursor, write high-quality Laravel code.
+- [Laravel AI SDK](/docs/{{version}}/ai-sdk) provides a unified API for AI providers such as OpenAI, Anthropic, and Gemini. Use it to build agents and their tools, generate images, transcribe audio, create embeddings, and more.
+- [Laravel Converse](/docs/{{version}}/converse) connects your agents to Slack, Telegram, GitHub, and web chat on your application's own pages.
+- [Laravel MCP](/docs/{{version}}/mcp) lets AI clients such as ChatGPT and Claude interact with your application, and lets your agents call tools on external MCP servers.
+- [Laravel Boost](/docs/{{version}}/boost) gives coding agents such as Claude Code and Cursor Laravel guidelines, documentation, and tools so they write accurate Laravel code.
 
 </div>
 
-Typically, where you start depends on whether you are adding AI to an existing application or building a new agent.
+Where you start depends on whether you're adding AI to an existing application or building a new agent.
 
 <a name="adding-ai-to-an-existing-application"></a>
 ## Adding AI to an Existing Application
 
-If you would like to add AI to an existing Laravel application, you should start with the [AI SDK](/docs/{{version}}/ai-sdk). The AI SDK is all you need to use AI within your application's code, such as to summarize documents, classify support tickets, or answer questions using your own data.
+Start with the [AI SDK](/docs/{{version}}/ai-sdk) when you want to add AI to an existing Laravel application. It gives you everything you need to call models from your PHP code, whether you're summarizing documents, classifying support tickets, or answering questions against your own data.
 
-If you would also like your agents to talk with your users in Slack, Telegram, GitHub, or a chat on your application's pages, you may add [Converse](/docs/{{version}}/converse) to your application. Converse is optional, and you may add it at any time.
+When you want users to chat with your agents in Slack, Telegram, GitHub, or a chat widget on your own pages, add [Laravel Converse](/docs/{{version}}/converse). Converse is optional, so you may install it whenever you need chat integrations.
 
-In addition, if you would like AI clients such as ChatGPT and Claude to interact with your application, such as to read your application's data or to take actions on behalf of your users, you may add [Laravel MCP](/docs/{{version}}/mcp). Using Laravel MCP, you may expose your application's features as tools, resources, and prompts that these clients may use. Laravel MCP also works in the other direction: your agents may [connect to other MCP servers](/docs/{{version}}/mcp#client), such as GitHub or Linear, and use their tools.
+To let AI clients such as ChatGPT and Claude read your application's data or take actions for your users, add [Laravel MCP](/docs/{{version}}/mcp). It lets you expose parts of your application as tools, resources, and prompts that MCP clients can call. It also works in the other direction: your agents can [connect to external MCP servers](/docs/{{version}}/mcp#client), such as GitHub or Linear, and use the tools those servers provide.
 
 <a name="building-a-new-agent"></a>
 ## Building a New Agent
 
-**If you are building a new agent, you should start from [Agent Kit](/docs/{{version}}/agent-kit).** Agent Kit is a new Laravel application starter kit that comes with everything an agent needs already installed and configured: the AI SDK for writing your agent and its tools, Converse for connecting it to Slack, Telegram, and GitHub, Laravel MCP for using the tools of MCP servers, and Laravel Boost for your coding agents. Conversation memory, webhooks, and queue processing are also ready to go.
+If you're building a new agent, start with [Agent Kit](/docs/{{version}}/agent-kit). Agent Kit is a Laravel starter kit that ships with the AI SDK, Converse, Laravel MCP, and Laravel Boost installed and wired together. Conversation memory, webhook routing, and queue processing are already configured, so you can create an application with one command and start writing your agent right away.
 
-Instead of installing and configuring each package yourself, you create one application with a single command and start writing your agent right away.
-
-Agent Kit does not include a web interface. If your agent should also chat with users on your application's own pages, you should start from one of Laravel's [starter kits](/docs/{{version}}/starter-kits) and add the AI SDK and Converse instead.
+Agent Kit doesn't include a web frontend or user authentication. If you want users to chat with your agent on your application's own pages, start from one of Laravel's full-stack [starter kits](/docs/{{version}}/starter-kits) and add the AI SDK and Converse instead.
 
 ---
 
@@ -59,55 +57,55 @@ Agent Kit does not include a web interface. If your agent should also chat with 
 <a name="introduction"></a>
 ## Introduction
 
-[Agent Kit](https://github.com/laravel/agent-kit) gives you a head start on building AI agents that work alongside your team in Slack, Telegram, and GitHub. Agent Kit is built on the [Laravel AI SDK](/docs/{{version}}/ai-sdk), which you will use to write your agents and their tools, and [Laravel Converse](/docs/{{version}}/converse), which connects your agents to chat platforms. Conversation memory, webhooks, and queue processing are already configured, so you may focus on building your agent.
+[Agent Kit](https://github.com/laravel/agent-kit) is a Laravel starter kit for building AI agents that work alongside your team in Slack, Telegram, and GitHub. It brings together the [Laravel AI SDK](/docs/{{version}}/ai-sdk) for writing your agents and tools, [Laravel Converse](/docs/{{version}}/converse) for connecting them to chat platforms, and [Laravel MCP](/docs/{{version}}/mcp) for calling tools on external MCP servers. Conversation memory, webhook routing, and queue processing are already configured, so you can focus on what your agent does.
 
-Agent Kit does not include a frontend or authentication. If you would like to chat with an agent from your own application's pages, you may start from one of Laravel's [starter kits](/docs/{{version}}/starter-kits) and follow the Converse [web chat documentation](/docs/{{version}}/converse#web-chat).
+Agent Kit doesn't include a web frontend or user authentication. If you want users to chat with your agent on your application's own pages, start from one of Laravel's full-stack [starter kits](/docs/{{version}}/starter-kits) and follow the Converse [web chat guide](/docs/{{version}}/converse#web-chat) instead.
 
 <a name="creating-an-application"></a>
 ## Creating an Application
 
-Agent Kit requires PHP 8.4 or higher. To create a new Agent Kit application, you may use Composer's `create-project` command:
+Agent Kit requires PHP 8.4 or higher. Create a new application using Composer's `create-project` command:
 
 ```shell
 composer create-project laravel/agent-kit my-agent
 ```
 
-The command will install your application's dependencies, create its `.env` file and SQLite database, generate its application key, and run its database migrations. Then, the command will run the [Laravel Boost](/docs/{{version}}/boost) installer, which asks which coding agents you use, such as Claude Code or Cursor, and teaches them how to work with the AI SDK and Converse.
+This command installs your application's dependencies, creates its `.env` file and SQLite database, generates an application key, and runs your database migrations. It then runs the [Laravel Boost](/docs/{{version}}/boost) installer, which asks which coding agents you use, such as Claude Code or Cursor, and sets up guidelines for the AI SDK, Converse, and Agent Kit.
 
 <a name="configuring-your-ai-provider"></a>
 ### Configuring Your AI Provider
 
-By default, Agent Kit uses OpenAI, so you should add your OpenAI API key to your application's `.env` file:
+A new application uses OpenAI by default. Add your OpenAI API key to `.env`:
 
 ```ini
 OPENAI_API_KEY=sk-your-key
 ```
 
-Of course, you may use any provider that the [AI SDK supports](/docs/{{version}}/ai-sdk#provider-support). For example, if you would like to use Anthropic, you may set the `ANTHROPIC_API_KEY` environment variable and change the `default` option in your application's `config/ai.php` configuration file to `anthropic`.
+You may use any provider the [AI SDK supports](/docs/{{version}}/ai-sdk#provider-support). For example, if you'd rather use Anthropic, set `ANTHROPIC_API_KEY` in `.env` and change the `default` option in `config/ai.php` to `anthropic`.
 
 <a name="application-structure"></a>
 ### Application Structure
 
-Agent Kit uses Laravel's [standard directory structure](/docs/{{version}}/structure), along with the following additions:
+Agent Kit follows Laravel's [directory structure](/docs/{{version}}/structure), trimmed down for agents with a few additions:
 
 <div class="content-list" markdown="1">
 
-- `app/Ai/Agents` contains your agents. A new application includes an `Assistant` agent.
-- `app/Ai/Tools` contains the tools your agents may use. This directory will be created the first time you run the `make:tool` Artisan command.
-- `routes/bot.php` is where you register the bots that connect your agents to chat platforms.
-- `tests/Evals` contains evals, which are tests that grade your agent's answers.
+- `app/Ai/Agents` holds your agents. A new application starts with an `Assistant` agent.
+- `app/Ai/Tools` holds the tools your agents can call. Artisan creates this directory the first time you run `make:tool`.
+- `routes/bot.php` registers the bots that connect your agents to chat platforms.
+- `tests/Evals` holds your evals, which send real prompts to your agents and grade their answers.
 
 </div>
 
 <a name="building-your-first-agent"></a>
 ## Building Your First Agent
 
-In the following example, we will build an agent that answers questions about the weather in Slack.
+To see how the pieces fit together, we'll build a weather agent that answers questions in Slack. You'll write its instructions, give it a tool that looks up live weather data, chat with it in your terminal, verify its answers with an eval, and connect it to Slack.
 
 <a name="writing-the-instructions"></a>
 ### Writing the Instructions
 
-A new application includes an agent at `app/Ai/Agents/Assistant.php`. The agent class defines the instructions the agent follows and the tools it may use:
+A new application starts with an `Assistant` agent in `app/Ai/Agents/Assistant.php`. The class defines the instructions the agent follows and the tools it can call:
 
 ```php
 <?php
@@ -151,9 +149,9 @@ class Assistant implements Agent, Conversational, HasTools
 }
 ```
 
-The [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) trait stores the agent's conversations in your database, so the agent will remember the earlier messages of each Slack thread.
+The [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) trait stores each conversation in your database, so the agent keeps earlier messages from a Slack thread in its conversation history.
 
-An agent's instructions may be a string or a [Blade view](/docs/{{version}}/blade). Using a view allows the instructions to include application data, such as today's date. Since Agent Kit does not include a `resources` directory, you will need to create the `resources/views/instructions/assistant.blade.php` file yourself:
+An agent's `instructions` method may return a plain string or a [Blade view](/docs/{{version}}/blade). Returning a view lets you include live application data, such as today's date, directly in the prompt. Because a new application doesn't include a `resources` directory, create `resources/views/instructions/assistant.blade.php`:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -165,7 +163,7 @@ Always name the city a reading is for.
 Today is {{ now()->toFormattedDateString() }}.
 ```
 
-Then, return the view from the agent's `instructions` method:
+Next, update `app/Ai/Agents/Assistant.php` so its `instructions` method returns that view:
 
 ```php
 /**
@@ -180,13 +178,13 @@ public function instructions(): Stringable|string
 <a name="giving-the-agent-a-tool"></a>
 ### Giving the Agent a Tool
 
-Tools allow an agent to read data and take actions. Without a tool, the agent only knows what its model learned during training, so it has no way of knowing today's weather. To create a tool, you may use the `make:tool` Artisan command:
+Tools let an agent look up live data and take actions. Without a tool, the model can only draw on what it learned during training, so it has no way to check today's weather. Generate a weather tool using the `make:tool` Artisan command:
 
 ```shell
 php artisan make:tool CurrentWeatherTool
 ```
 
-A tool has a description, a schema for its arguments, and a `handle` method that performs the tool's work. Our tool will retrieve the current weather from [Open-Meteo](https://open-meteo.com), which is free and does not require an API key. Replace the contents of `app/Ai/Tools/CurrentWeatherTool.php` with the following code:
+Every tool defines three methods: `description` explains what the tool does, `schema` declares the arguments it accepts, and `handle` runs when the model calls it. This tool fetches live weather data from [Open-Meteo](https://open-meteo.com), which is free and doesn't require an API key. Replace the contents of `app/Ai/Tools/CurrentWeatherTool.php` with the following:
 
 ```php
 <?php
@@ -248,9 +246,9 @@ class CurrentWeatherTool implements Tool
 }
 ```
 
-As you can see, the first request finds the city's coordinates, while the second request retrieves the weather at those coordinates. If the city cannot be found, the tool will return a message, allowing the model to ask the user to check the spelling. The model will read the tool's description and the descriptions of its arguments to decide when to use the tool.
+The first request resolves the city's coordinates, and the second fetches the current temperature and wind speed at those coordinates. If Open-Meteo can't find the city, the tool returns a plain message so the model can ask the user to check the spelling. The model reads `description` and the argument descriptions in `schema` to decide when to call the tool and what arguments to pass.
 
-Next, return the tool from the agent's `tools` method:
+Next, register the tool in `app/Ai/Agents/Assistant.php` by returning it from the `tools` method:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -268,7 +266,7 @@ public function tools(): iterable
 }
 ```
 
-Finally, the model knows each tool by its class name, so you may tell the agent to use the `CurrentWeatherTool` tool. Replace the contents of `resources/views/instructions/assistant.blade.php` with the following instructions:
+The AI SDK passes each tool to the model under its class name, so you can refer to `CurrentWeatherTool` by name in your prompt. Update `resources/views/instructions/assistant.blade.php` to require the tool for every weather question:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -286,7 +284,7 @@ Today is {{ now()->toFormattedDateString() }}.
 <a name="registering-the-bot"></a>
 ### Registering the Bot
 
-A [bot](/docs/{{version}}/converse#defining-bots) connects an agent to chat platforms. Bots are registered in your application's `routes/bot.php` file, and each bot has a name, an agent, and the connections it listens on. A new application registers the `Assistant` agent as the `assistant` bot without any connections. Replace the contents of the file with the following code, which renames the bot to `weather` and adds the `slack` connection:
+A [bot](/docs/{{version}}/converse#defining-bots) connects an agent to one or more chat platforms. You register bots in `routes/bot.php`, giving each bot a name, an agent class, and the connections it listens on. A new application registers `Assistant` as `assistant` without any platform connections. Replace `routes/bot.php` to name the bot `weather` and enable the `slack` connection:
 
 ```php
 <?php
@@ -298,15 +296,15 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack');
 ```
 
-The bot's name is part of its webhook URL, so this bot will receive Slack events at `/converse/weather/slack`. The agent will answer mentions and direct messages. Once someone mentions the bot in a thread, the bot will subscribe to the thread, so follow-up messages do not need another mention.
+The bot's name becomes part of its webhook path, so this bot receives Slack events at `/converse/weather/slack`. Once connected, the bot replies to direct messages and channel mentions. After someone mentions the bot in a channel thread, Converse subscribes the bot to that thread so follow-up replies don't need another mention.
 
-To confirm the bot has been registered, you may run the `converse:list` Artisan command:
+To verify your bot registration, run the `converse:list` Artisan command:
 
 ```shell
 php artisan converse:list
 ```
 
-The command will list the `weather` bot as an `agent` bot that listens on the `slack` and `terminal` connections. Every bot listens on the `terminal` connection, which is used by the `converse:chat` command:
+The output lists `weather` as an `agent` bot listening on `slack` and `terminal`. Converse attaches the `terminal` connection to every bot automatically so you can chat with it from the command line:
 
 ```text
 +---------+-------+-------------------------+-----------------+----------+-----------+
@@ -319,13 +317,13 @@ The command will list the `weather` bot as an `agent` bot that listens on the `s
 <a name="chatting-with-the-agent"></a>
 ### Chatting With the Agent
 
-Before we connect the agent to Slack, we will chat with it in the terminal using the `converse:chat` Artisan command. Chatting from the terminal does not require a queue worker, a deployment, or a Slack App:
+Before connecting your agent to Slack, try it out locally in your terminal with `converse:chat`. Terminal chat runs synchronously in your shell, so it doesn't need a queue worker, a deployment, or a Slack App:
 
 ```shell
 php artisan converse:chat weather
 ```
 
-Type a message, and the command will display each tool the agent uses, followed by the agent's answer, the number of output tokens, and the time the answer took:
+Ask a question about the weather. As the agent responds, the terminal prints each tool call and its output, followed by the agent's reply, token count, and elapsed time:
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -343,12 +341,12 @@ Type a message, and the command will display each tool the agent uses, followed 
   498 tokens · 2.4s
 ```
 
-To leave the chat, type `exit` or press the escape key.
+Type `exit` or press Escape to leave the chat.
 
 <a name="evaluating-the-agent"></a>
 ### Evaluating the Agent
 
-Evals send real prompts to your agent and grade its answers. Agent Kit includes [Pest's](https://pestphp.com) evals plugin, which provides the `toSatisfy` expectation. This expectation asks a model to grade whether the agent's answer meets the criteria you describe. A new application includes an example eval in `tests/Evals/AssistantTest.php`. Replace its contents with the following eval:
+Because an agent's wording varies from run to run, exact string assertions are brittle. Evals send real prompts to your agent and ask a model to grade whether each answer meets the criteria you describe. Agent Kit includes [Pest's](https://pestphp.com) evals plugin, which provides the `toSatisfy` expectation. Replace the example eval in `tests/Evals/AssistantTest.php` with a test for your weather agent:
 
 ```php
 <?php
@@ -362,63 +360,61 @@ it('reports the weather for a city', function () {
 });
 ```
 
-An eval prompts the `Assistant` class directly, outside of a chat, so the agent will not receive the [tools that Converse provides](/docs/{{version}}/converse#agent-tools) in a thread, such as `ListMessages`.
+Because this eval prompts `Assistant` directly rather than through a Converse thread, the agent doesn't receive the [built-in tools Converse adds](/docs/{{version}}/converse#agent-tools) during chat, such as `ListMessages`.
 
-By default, Pest will skip your evals. You may run them by passing the `--evals` option to the `test` Composer script:
+Pest skips evals during normal test runs so your unit tests stay fast and free. Run your evals by passing `--evals` to the `test` Composer script:
 
 ```shell
 composer test -- --evals
 ```
 
 > [!WARNING]
-> Evals send real requests to your AI provider, and each answer is graded using OpenAI, so each run will incur API costs. If you would like to grade answers using another provider, you may set the `PEST_EVALS_LARAVEL_SCORING_PROVIDER` and `PEST_EVALS_LARAVEL_SCORING_MODEL` environment variables.
+> Evals send live requests to your AI provider and grade each answer with OpenAI by default, so every run incurs API costs. To grade answers using a different provider, set `PEST_EVALS_LARAVEL_SCORING_PROVIDER` and `PEST_EVALS_LARAVEL_SCORING_MODEL` in `.env`.
 
 <a name="deploying-the-agent"></a>
 ### Deploying the Agent
 
-Slack sends a verification request to your webhook URL, so your application must be available at a public HTTPS URL before we connect it to Slack. For this reason, you should deploy your application to [Laravel Cloud](https://cloud.laravel.com) with a database and a queue worker. A queue worker is required since Converse handles each Slack event on your queue.
+Before you connect your bot to Slack, your application must be reachable at a public HTTPS URL so Slack can verify your webhook endpoint and deliver events. The fastest way to get your agent online is to deploy it to [Laravel Cloud](https://cloud.laravel.com), which gives each environment a free `laravel.cloud` domain with HTTPS and lets you attach a custom domain later.
 
-Laravel Cloud deploys your application from a Git repository, so you should push your application to GitHub, GitLab, or Bitbucket and create a Laravel Cloud application from the repository. Then, attach a database to the application's environment and enable a queue worker.
+Push your application to a Git repository on GitHub, GitLab, or Bitbucket, then create a Laravel Cloud application from that repository. In your environment's settings, attach a database, enable a queue worker, and add your `OPENAI_API_KEY` environment variable before deploying. Converse processes every incoming Slack event on your queue, so a queue worker must be running for the bot to reply.
 
-> [!NOTE]
-> If you would like to try your agent in Slack before deploying it, you may run the `composer run dev` command, which starts a development server and a queue worker. This command requires [Node.js](https://nodejs.org), since it runs the development processes using `npx`. Then, expose the server using a tunnel such as [Expose](https://expose.dev), [ngrok](https://ngrok.com), or [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/). When the setup command below asks for your application's URL, enter the tunnel's HTTPS URL.
-
-Once your application has been deployed, add your `OPENAI_API_KEY` value to your Laravel Cloud environment's variables and redeploy your application.
-
-Laravel Cloud provides each environment with a free `laravel.cloud` domain, and you may also attach a custom domain. Your webhook URL consists of the domain followed by the bot's webhook path:
+Once deployed, your bot's Slack webhook URL is your environment's domain followed by the bot's webhook path:
 
 ```text
 https://weather-agent.laravel.cloud/converse/weather/slack
 ```
 
+> [!NOTE]
+> If you'd rather try your agent in Slack before deploying, run `composer run dev` to start a local development server and queue worker together. Expose that server with a tunnel such as [Expose](https://expose.dev), [ngrok](https://ngrok.com), or [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/), and enter the tunnel's HTTPS URL when `converse:setup` asks for your application's URL.
+
 <a name="connecting-the-agent-to-slack"></a>
 ### Connecting the Agent to Slack
 
-Converse connects your bot to a chat platform using the `converse:setup` Artisan command. Before running the command, the bot must be registered on the platform's connection in your `routes/bot.php` file, since Converse responds to webhooks for any other connection with a `404` status code. Then, run the command with the connection's name:
+Converse connects your bot to a chat platform through the `converse:setup` Artisan command. Make sure your bot is already registered on the `slack` connection in `routes/bot.php`, because Converse responds with a `404` status code to webhooks for any connection a bot isn't registered on. Run the setup command for Slack:
 
 ```shell
 php artisan converse:setup slack
 ```
 
-The command walks you through creating the Slack App, writes its credentials to your `.env` file, and points the Slack App at your bot's webhook URL. Once you have deployed your application, add the variables the command wrote to your Laravel Cloud environment's variables and redeploy. Then, run the command again and enter your deployed URL. You should also run the command again whenever the URL changes.
-
-> [!NOTE]
-> If the bot does not reply to a mention, ensure that your environment has a running queue worker and that your `OPENAI_API_KEY` variable has been set.
+The command walks you through creating the Slack App, writes its credentials to your local `.env` file, and points the Slack App at your bot's webhook URL. Copy the variables `converse:setup` wrote into your Laravel Cloud environment's variables and redeploy. Then run `php artisan converse:setup slack` again and enter your deployed URL. Re-run this command whenever your application's URL changes.
 
 Next, invite the bot to each channel it should read by sending `/invite @weather` in the channel. The bot receives direct messages without an invitation.
 
-Now, mention the bot in one of those channels. While the tool runs, the bot will display the status "Running CurrentWeatherTool...". Then, the bot will reply in the thread.
+Now mention `@weather` in a channel you invited it to. While `CurrentWeatherTool` runs, Slack shows the status "Running CurrentWeatherTool...", and the bot then replies in the thread.
 
-The command does not create slash commands, so you should add them on your Slack App's **Slash Commands** page. Running the command again points them at the new URL as well.
+If your bot uses slash commands, add them on your Slack App's **Slash Commands** page, since `converse:setup` doesn't create them for you. Running `converse:setup slack` again updates your existing slash commands to point at the new URL too.
+
+> [!NOTE]
+> If the bot doesn't reply to a mention, check that your environment has a running queue worker and that `OPENAI_API_KEY` is set.
 
 <a name="next-steps"></a>
 ## Next Steps
 
-Now that your agent is answering questions in Slack, you may be wondering what to build next. The [AI SDK documentation](/docs/{{version}}/ai-sdk) covers the rest of the agent API, such as structured output, [human tool approval](/docs/{{version}}/ai-sdk#human-tool-approval), provider failover, and faking agents in tests.
+Now that your weather agent is answering questions in Slack, you're ready to expand what it can do. To return structured output, require [human tool approval](/docs/{{version}}/ai-sdk#human-tool-approval), configure provider failover, or fake agents in your tests, check out the [AI SDK documentation](/docs/{{version}}/ai-sdk).
 
-The [Converse documentation](/docs/{{version}}/converse) covers what a bot may do in a chat, such as sending cards, handling slash commands, and reacting to messages. Its [AI agents](/docs/{{version}}/converse#ai-agents) section covers [agent tools](/docs/{{version}}/converse#agent-tools), [tool approvals](/docs/{{version}}/converse#tool-approvals), and [scheduled turns](/docs/{{version}}/converse#scheduled-turns).
+To send interactive cards, handle slash commands, or react to messages in chat, check out the [Converse documentation](/docs/{{version}}/converse). Its [AI agents](/docs/{{version}}/converse#ai-agents) section explains [built-in agent tools](/docs/{{version}}/converse#agent-tools), [tool approvals](/docs/{{version}}/converse#tool-approvals), and [scheduled turns](/docs/{{version}}/converse#scheduled-turns).
 
-If you would like your bot to listen on [Telegram](/docs/{{version}}/converse#telegram) or [GitHub](/docs/{{version}}/converse#github) as well, add its connection to the bot:
+You may also connect your bot to [Telegram](/docs/{{version}}/converse#telegram) or [GitHub](/docs/{{version}}/converse#github). Add the connections in `routes/bot.php`:
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -428,9 +424,9 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack', 'telegram', 'github');
 ```
 
-Then, run the `converse:setup` command for each new connection, such as `php artisan converse:setup telegram`.
+Then run `converse:setup` for each new connection, such as `php artisan converse:setup telegram`.
 
-Agent Kit also includes [Laravel MCP](/docs/{{version}}/mcp). Your application's `config/mcp.php` configuration file already defines MCP clients for servers such as GitHub and Linear. Your agent may use the [tools of these servers](/docs/{{version}}/ai-sdk#mcp-tools) by returning them from its `tools` method:
+Agent Kit also ships with [Laravel MCP](/docs/{{version}}/mcp), and `config/mcp.php` already defines clients for GitHub, Linear, and Playwright. To give your agent the [tools from an MCP server](/docs/{{version}}/ai-sdk#mcp-tools), return them from its `tools` method in `app/Ai/Agents/Assistant.php`:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -450,4 +446,4 @@ public function tools(): iterable
 }
 ```
 
-The `github` client authenticates using a GitHub personal access token, so you should set the `MCP_GITHUB_TOKEN` environment variable before giving its tools to your agent.
+The `github` client authenticates with a GitHub personal access token, so set `MCP_GITHUB_TOKEN` in `.env` before returning its tools.
