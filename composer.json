@@ -86,12 +86,6 @@
             "php-http/discovery": true
         }
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/laravel/converse.git"
-        }
-    ],
     "minimum-stability": "stable",
     "prefer-stable": true
 }
