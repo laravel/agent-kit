@@ -8,7 +8,7 @@ It brings together the [Laravel AI SDK](https://github.com/laravel/ai) for writi
 
 ## Official Documentation
 
-Documentation for Agent Kit can be found on the [Laravel website](https://laravel.com/docs/agent-kit).
+Documentation for Agent Kit can be found on the [Laravel website](https://laravel.com/php/docs/agent-kit).
 
 ## Contributing
 
