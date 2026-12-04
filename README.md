@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Agent Kit is a Laravel starter kit for building AI agents that work alongside your team in Slack, Telegram, and GitHub.
+Agent Kit is a Laravel starter kit for building AI agents that work alongside your team in Slack, Telegram, GitHub, and Microsoft Teams.
 
 It brings together the [Laravel AI SDK](https://github.com/laravel/ai) for writing agents and tools, [Laravel Converse](https://github.com/laravel/converse) for connecting them to chat platforms, and [Laravel MCP](https://github.com/laravel/mcp) for calling tools on external MCP servers.
 

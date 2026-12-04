@@ -5,5 +5,5 @@ use Laravel\Converse\Facades\Converse;
 
 Converse::agent('assistant', Assistant::class)
     ->connections([
-        // 'slack', 'telegram', 'github',
+        // 'slack', 'telegram', 'github', 'teams',
     ]);
